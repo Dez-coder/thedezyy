@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheDezyy | Minecraft Developer</title>
+    <style>
+        /* --- Палитра и база --- */
+        :root {
+            --bg-color: #050505;
+            --card-bg: #121212;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --accent-purple: #9d4edd;
+            --accent-dark: #5a189a;
+            --glow: rgba(157, 78, 221, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 10%, #1a0b2e 0%, transparent 60%);
+        }
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* --- Анимации --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .fade-in { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* --- Аватар в полный рост --- */
+        .full-skin-container {
+            height: 320px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: -20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .full-skin-container img {
+            height: 100%;
+            width: auto;
+            filter: drop-shadow(0 0 20px var(--glow));
+            animation: float 4s ease-in-out infinite;
+            image-rendering: pixelated;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, #fff, var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Кнопка Telegram (под ником) --- */
+        .tg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-purple);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            margin-bottom: 35px; /* Отступ до тегов технологий */
+        }
+
+        .tg-btn:hover {
+            background: #b066ff;
+            box-shadow: 0 0 25px var(--glow);
+            transform: translateY(-2px);
+        }
+
+        .tg-icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* --- Теги технологий --- */
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .tag {
+            background: rgba(157, 78, 221, 0.1);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--accent-purple);
+            transition: 0.3s;
+        }
+
+        .tag:hover {
+            background: var(--accent-purple);
+            color: #fff;
+            box-shadow: 0 0 15px var(--glow);
+        }
+
+        /* --- Главный блок Independent StoryLine --- */
+        .main-card {
+            background: linear-gradient(145deg, #161616, #0f0f0f);
+            border: 1px solid #2a2a2a;
+            border-top: 1px solid var(--accent-purple);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at top, rgba(157, 78, 221, 0.05), transparent 70%);
+            pointer-events: none;
+        }
+
+        .team-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(255,255,255,0.15));
+            transition: transform 0.3s;
+        }
+        
+        .team-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .main-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .main-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Сетка опыта --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 3px solid var(--accent-dark);
+            text-align: left;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-left-color: var(--accent-purple);
+        }
+
+        .card h3 { font-size: 1.2rem; margin-bottom: 8px; color: #fff; }
+        .card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .full-skin-container { height: 240px; }
+            .team-logo { width: 80px; height: 80px; }
+            .tg-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Аватар в полный рост -->
+        <div class="full-skin-container fade-in delay-1">
+            <img src="avatar.png" alt="TheDezyy Skin">
+        </div>
+
+        <!-- Инфо о себе + КНОПКА ЗАКАЗА -->
+        <section class="fade-in delay-1">
+            <h1>TheDezyy</h1>
+            <p class="subtitle">Minecraft Developer & Modder</p>
+            
+            <!-- КНОПКА TELEGRAM ПОД НИКОМ -->
+            <a href="https://t.me/swag80000" target="_blank" class="tg-btn">
+                <svg class="tg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                Заказать разработку
+            </a>
+            
+            <div class="tech-stack">
+                <span class="tag">Java</span>
+                <span class="tag">Forge / NeoForge</span>
+                <span class="tag">1.19 — 1.21</span>
+                <span class="tag">Server Side</span>
+            </div>
+        </section>
+
+        <!-- ГЛАВНЫЙ ПРОЕКТ -->
+        <section class="main-card fade-in delay-2">
+            <img src="is.png" alt="Independent StoryLine Logo" class="team-logo">
+            <h2>Independent StoryLine</h2>
+            <p>
+                Действующий разработчик команды <strong>Independent StoryLine</strong>. 
+            </p>
+        </section>
+
+        <!-- Опыт -->
+        <section class="grid fade-in delay-3">
+            <div class="card">
+                <h3>50+ Модов</h3>
+                <p>Разработал множество модификаций для версий 1.19–1.21. Специализируюсь на Forge и NeoForge, создавая как контентные, так и технические моды.</p>
+            </div>
+            <div class="card">
+                <h3>Серверный опыт</h3>
+                <p>Сотрудничал с крупными проектами, включая <strong>WaitTime</strong> и <strong>FunnyTime</strong>. Занимался адаптацией модов и созданием кастомного контента под нужды серверов.</p>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
